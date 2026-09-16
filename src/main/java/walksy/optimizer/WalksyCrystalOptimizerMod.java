@@ -5,7 +5,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Vec3i;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
@@ -84,7 +83,7 @@ public class WalksyCrystalOptimizerMod implements ClientModInitializer {
         {
             sendInteractBlockPacket(generalLookPos().getBlockPos(), generalLookPos().getDirection());
             if (canPlaceCrystalServer(generalLookPos().getBlockPos())) {
-                mc.player.swing(mc.player.getUsedItemHand());
+                mc.player.swing(mc.player.getUsedItemHand(), net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
             }
         }
     }
@@ -142,8 +141,7 @@ public class WalksyCrystalOptimizerMod implements ClientModInitializer {
     }
 
     private static InteractionResult setPacket(Vec3 vec3d, Direction dir) {
-        Vec3i vec3i = new Vec3i((int) vec3d.x, (int) vec3d.y, (int) vec3d.z);
-        BlockPos pos = new BlockPos(vec3i);
+        BlockPos pos = new BlockPos((int) vec3d.x, (int) vec3d.y, (int) vec3d.z);
         BlockHitResult result = new BlockHitResult(vec3d, dir,pos,false);
         return mc.gameMode.useItemOn(mc.player,mc.player.getUsedItemHand(),result);
     }
