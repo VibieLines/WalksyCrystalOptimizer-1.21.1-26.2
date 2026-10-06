@@ -3,6 +3,6 @@
 + if the main git gets an update for these versions, this will be taken down or if forced to.
 + To clarify again, this a forked version of the main git shown above, just updated for 1.21.1-26.3
 + All versions past 1.21.11 will be in separate branches
-
++ This is also on CurseForge https://www.curseforge.com/minecraft/mc-mods/walksycrystaloptimizerupdated
 
   
